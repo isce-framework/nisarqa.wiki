@@ -42,7 +42,7 @@ All development is merged into the QA-rewrite-integration branch.
     - Note: No need to create a PR for this simple change in QA.
 * Create a branch from that commit, stopping at the minor version so that we can cut patch releases
     - `git checkout -b release-v0.2`
-    - `git push -u origin release-v0.2`
+    - `git push -u <remote> release-v0.2`
 
 
 ### Creating the tagged release
