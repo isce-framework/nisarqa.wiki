@@ -38,11 +38,11 @@ All development is merged into the QA-rewrite-integration branch.
 ### Creating the release branch
 
 * If the release is a major release, push a commit to the `main` branch updating `__version__ = ...` to the next major version, resetting the minor and patch version numbers to 0. (This is located in `src/nisarqa/__init__.py`.) Otherwise, skip this step.
-* Starting on the `main` branch, create a new release branch from the latest commit. Release branches are named `release-v<version>`, where `<version>` is the current version number, excluding the patch number. For example, if the current version is "0.1.0", the release branch will be named `release-v0.1`. Push the new branch to the upstream remote.
-    - `git checkout -b release-v0.1`
-    - `git push upstream release-v0.1`
+* Starting on the `main` branch, create a new release branch from the latest commit. Release branches are named `release-v<version>`, where `<version>` is the current version number, excluding the patch number. For example, if the current version is "0.2.0", the release branch will be named `release-v0.2`. Push the new branch to the upstream remote.
+    - `git checkout -b release-v0.2`
+    - `git push upstream release-v0.2`
 * Back on the `main` branch, push a commit updating `__version__ = ...` to the next minor version, resetting the patch version to 0. (This is located in `src/nisarqa/__init__.py`.)
-    - "0.1.0" -> "0.2.0"
+    - "0.2.0" -> "0.3.0"
     - Note: No need to create a PR for this simple change in QA.
 
 
@@ -50,10 +50,10 @@ All development is merged into the QA-rewrite-integration branch.
 
 Now, we need to tag and publish the release to GitHub.
 
-* On the `release-v0.2` branch, tag and push this release:
+* On the `release-v0.2` branch, create a tag and push the tag:
     - `git tag v0.2.0`
-    - `git push <remote> --tags`
-* Go to the releases tab on github and click Draft a new release
+    - `git push upstream v0.2.0`
+* Go to the releases tab on GitHub and click Draft a new release
     - Release Title should be e.g. "R3.3" or "R3.3-patch1"
     - Hint: Click the "Generate release notes" button
 
