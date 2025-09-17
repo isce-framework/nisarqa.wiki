@@ -37,12 +37,13 @@ All development is merged into the QA-rewrite-integration branch.
 
 ### Creating the release branch
 
-* On the `main` branch, push a commit updating `__version__ = ...` to the next release. (This is located in `src/nisarqa/__init__.py`.)
+* If the release is a major release, push a commit to the `main` branch updating `__version__ = ...` to the next major version, resetting the minor and patch version numbers to 0. (This is located in `src/nisarqa/__init__.py`.) Otherwise, skip this step.
+* Starting on the `main` branch, create a new release branch from the latest commit. Release branches are named `release-v<version>`, where `<version>` is the current version number, excluding the patch number. For example, if the current version is "0.1.0", the release branch will be named `release-v0.1`. Push the new branch to the upstream remote.
+    - `git checkout -b release-v0.1`
+    - `git push upstream release-v0.1`
+* Back on the `main` branch, push a commit updating `__version__ = ...` to the next minor version, resetting the patch version to 0. (This is located in `src/nisarqa/__init__.py`.)
     - "0.1.0" -> "0.2.0"
     - Note: No need to create a PR for this simple change in QA.
-* Create a branch from that commit, stopping at the minor version so that we can cut patch releases
-    - `git checkout -b release-v0.2`
-    - `git push -u <remote> release-v0.2`
 
 
 ### Creating the tagged release
