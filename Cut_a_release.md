@@ -78,8 +78,8 @@ If the patch applies to both `main` and the release branch:
 * Using the standard branch+PR process, commit+merge the code changes into `main`. Do not update `__version__` during this step.
 * Checkout the existing release branch:
     - `git checkout release-v0.2`
-* Port the patch commit(s) to the release branch. The changes will now be on both the primary development branch (`main`) and in the release branch.
-* On the release branch, push+merge a commit updating `__version__ = ...` to the next release. (This is located in `src/nisarqa/__init__.py`.)
+* Cherry-pick the patch commit(s) to the release branch. The changes will now be on both the primary development branch (`main`) and in the release branch.
+* On the release branch, push a commit updating `__version__ = ...` to the next patch version. (This is located in `src/nisarqa/__init__.py`.)
     - "0.2.0" -> "0.2.1"
 * Follow the "Creating a Tagged Release" instructions above, but using the updated version and patch numbers.
 
