@@ -32,7 +32,7 @@ v13.0.0 | R4.0.6 | Minor Updates after transition to Public Github
 
 ### Before the release:
 
-All development is merged into the QA-rewrite-integration branch.
+All development is merged into the `main` branch.
 
 
 ### Creating the release branch
